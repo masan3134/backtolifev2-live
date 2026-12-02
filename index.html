@@ -3,184 +3,270 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BackToLifeV2 — Canlı Dijital Stüdyo & Yapay Zekâ Üssü</title>
-  <meta name="description" content="BackToLifeV2 için GAIAI OS 7/24 canlı yayınında saniyeler içinde üretilmiş özel dijital vitrin." />
+  <title>7/24 Otonom Twitch Yayıncı Ajanı — Aylık $199 | BackToLifeV2</title>
+  <meta name="description" content="7/24 canlı Twitch yayını yapan, sohbeti gerçek zamanlı okuyup zeki yanıt veren otonom yapay zekâ yayıncı ajanı kurulumu ve kullanımı. Aylık 199 USD." />
   <style>
     :root {
-      --bg: #070b14;
-      --panel: rgba(15, 23, 42, 0.72);
-      --border: rgba(56, 189, 248, 0.22);
-      --text: #f1f5f9;
+      --bg: #070913;
+      --surface: rgba(15, 23, 42, 0.78);
+      --border: rgba(168, 85, 247, 0.28);
+      --border-soft: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent2: #a855f7;
+      --twitch: #9146ff;
+      --cyan: #38bdf8;
       --ok: #34d399;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
       background:
-        radial-gradient(900px 500px at 15% -10%, rgba(56, 189, 248, 0.22), transparent 60%),
-        radial-gradient(700px 500px at 88% 10%, rgba(168, 85, 247, 0.2), transparent 55%),
+        radial-gradient(900px 520px at 12% -8%, rgba(145, 70, 255, 0.28), transparent 60%),
+        radial-gradient(800px 500px at 88% 8%, rgba(56, 189, 248, 0.2), transparent 58%),
         var(--bg);
       color: var(--text);
-      min-height: 100vh;
       line-height: 1.6;
       overflow-x: hidden;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding: 14px 20px; border-radius: 16px;
-      background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(16px); margin-bottom: 42px;
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 80px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 20px; border-radius: 16px; background: var(--surface);
+      border: 1px solid var(--border); backdrop-filter: blur(18px); margin-bottom: 48px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.04em; font-size: 1.05rem; }
-    .dot {
-      width: 11px; height: 11px; border-radius: 50%; background: var(--ok);
-      box-shadow: 0 0 14px var(--ok); animation: pulse 1.8s infinite;
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 0.03em; font-size: 1.04rem; }
+    .live-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #ef4444;
+      box-shadow: 0 0 14px #ef4444; animation: blink 1.5s infinite;
     }
-    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.65; } }
-    .badge {
-      font-size: 0.8rem; color: var(--accent); padding: 6px 12px;
-      border-radius: 999px; border: 1px solid var(--border); background: rgba(56,189,248,0.08);
-    }
-    .hero {
-      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: center;
-      margin-bottom: 44px;
-    }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
-    h1 {
-      font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.12; font-weight: 900;
-      letter-spacing: -0.025em; margin-bottom: 18px;
-      background: linear-gradient(120deg, #ffffff 10%, #38bdf8 55%, #c084fc 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .lead { color: var(--muted); font-size: 1.06rem; margin-bottom: 26px; max-width: 54ch; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    @keyframes blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.3); } }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; }
+    .nav-links a:hover { color: #fff; }
+    @media (max-width: 680px) { .nav-links a.hide-sm { display: none; } }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 22px; border-radius: 12px; font-weight: 700; text-decoration: none;
-      cursor: pointer; border: none; font-size: 0.96rem; transition: transform .15s ease, box-shadow .15s ease;
+      padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 0.95rem;
+      text-decoration: none; cursor: pointer; border: none; transition: transform .15s, box-shadow .15s;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #04101f;
-      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.28);
+      background: linear-gradient(135deg, var(--twitch), var(--cyan)); color: #050816;
+      box-shadow: 0 12px 32px rgba(145, 70, 255, 0.36);
     }
-    .btn-ghost {
-      background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--border);
+    .btn-outline { background: rgba(255,255,255,0.04); color: #fff; border: 1px solid var(--border); }
+
+    .hero { display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 32px; align-items: center; margin-bottom: 64px; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; color: #e9d5ff; background: rgba(145,70,255,0.16);
+      border: 1px solid var(--border); margin-bottom: 18px;
     }
-    .live-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
-      padding: 24px; backdrop-filter: blur(18px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    h1 {
+      font-size: clamp(2.15rem, 4.7vw, 3.55rem); line-height: 1.09; font-weight: 900;
+      letter-spacing: -0.025em; margin-bottom: 18px;
+      background: linear-gradient(120deg, #ffffff 12%, #c084fc 55%, #38bdf8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .live-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 0.85rem; color: var(--muted); }
-    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
-    .stat {
-      padding: 14px; border-radius: 14px; background: rgba(2, 6, 23, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+    .lead { color: var(--muted); font-size: 1.08rem; margin-bottom: 26px; max-width: 54ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .trust { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.84rem; color: var(--muted); }
+    .trust span { display: inline-flex; align-items: center; gap: 6px; }
+    .trust b { color: var(--ok); }
+
+    .price-card {
+      background: linear-gradient(180deg, rgba(145,70,255,0.14), rgba(15,23,42,0.88));
+      border: 1px solid rgba(168,85,247,0.48); border-radius: 24px; padding: 28px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.52); backdrop-filter: blur(18px);
     }
-    .stat b { display: block; font-size: 1.35rem; color: #fff; margin-top: 2px; }
-    .stat span { font-size: 0.78rem; color: var(--muted); }
-    .ticker {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem;
-      color: #7dd3fc; background: rgba(2, 6, 23, 0.8); border: 1px solid rgba(56,189,248,0.2);
-      border-radius: 12px; padding: 12px 14px; min-height: 76px;
-    }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 44px; }
-    @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
+    .price-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .tag { font-size: 0.76rem; font-weight: 800; color: #050816; background: var(--ok); padding: 4px 10px; border-radius: 999px; }
+    .price { display: flex; align-items: baseline; gap: 6px; margin: 8px 0 6px; }
+    .price strong { font-size: 3.1rem; font-weight: 900; line-height: 1; color: #fff; }
+    .price span { color: var(--muted); font-weight: 600; }
+    .price-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .feat-list { list-style: none; display: grid; gap: 10px; margin-bottom: 22px; font-size: 0.93rem; }
+    .feat-list li { display: flex; gap: 10px; align-items: flex-start; color: #e2e8f0; }
+    .check { color: var(--ok); font-weight: 900; }
+
+    .sec-title { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 900; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .sec-sub { color: var(--muted); margin-bottom: 26px; max-width: 62ch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 60px; }
+    @media (max-width: 840px) { .grid-3 { grid-template-columns: 1fr; } }
     .card {
-      background: var(--panel); border: 1px solid rgba(148,163,184,0.16);
-      border-radius: 18px; padding: 22px; transition: border-color .2s;
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 18px;
+      padding: 22px; transition: border-color .2s, transform .2s;
     }
-    .card:hover { border-color: var(--accent); }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: #fff; }
+    .card:hover { border-color: var(--twitch); transform: translateY(-2px); }
+    .step-num {
+      display: inline-block; font-size: 0.78rem; font-weight: 800; color: var(--cyan);
+      background: rgba(56,189,248,0.12); padding: 4px 10px; border-radius: 8px; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
     .card p { font-size: 0.92rem; color: var(--muted); }
+
+    .calc {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 28px; margin-bottom: 60px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; align-items: center;
+    }
+    @media (max-width: 820px) { .calc { grid-template-columns: 1fr; } }
+    .slider-row { margin-top: 14px; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 0.9rem; color: #e2e8f0; margin-bottom: 8px; }
+    input[type="range"] { width: 100%; accent-color: var(--twitch); cursor: pointer; }
+    .calc-out {
+      background: rgba(2, 6, 23, 0.72); border: 1px solid var(--border-soft); border-radius: 16px;
+      padding: 20px; display: grid; gap: 12px;
+    }
+    .metric { display: flex; justify-content: space-between; align-items: baseline; }
+    .metric span { font-size: 0.88rem; color: var(--muted); }
+    .metric b { font-size: 1.35rem; color: #fff; }
+    .metric b.accent { color: var(--ok); }
+
+    .faq { display: grid; gap: 12px; margin-bottom: 56px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px; padding: 16px 20px;
+    }
+    summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+    details p { color: var(--muted); font-size: 0.92rem; margin-top: 10px; }
+
     footer {
       text-align: center; color: var(--muted); font-size: 0.86rem;
-      padding-top: 24px; border-top: 1px solid rgba(148,163,184,0.14);
+      padding-top: 24px; border-top: 1px solid var(--border-soft);
     }
-    footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="brand"><span class="dot"></span> BACKTOLIFEV2 STUDIO</div>
-      <div class="badge">TWITCH CANLI YAYINDA ÜRETİLDİ</div>
-    </header>
+    <nav>
+      <div class="logo"><span class="live-dot"></span> TWITCH 7/24 AI AGENT</div>
+      <div class="nav-links">
+        <a class="hide-sm" href="#nasil">Kurulum</a>
+        <a class="hide-sm" href="#hesapla">Maliyet</a>
+        <a class="hide-sm" href="#sss">SSS</a>
+        <a class="btn btn-primary" href="#paket" style="padding:9px 16px;font-size:0.86rem;">$199 / Ay Başla</a>
+      </div>
+    </nav>
 
     <section class="hero">
       <div>
-        <h1>Sohbetten Saniyeler İçinde Canlıya Çıkan Dijital Üs.</h1>
+        <div class="pill">CANLI YAYIN OTOMASYONU &middot; SIFIR İNSAN YORGUNLUĞU</div>
+        <h1>7/24 Twitch Yayını Yapan Otonom Yapay Zekâ Ajanı.</h1>
         <p class="lead">
-          Merhaba <strong>backtolifev2</strong>! Bu sayfa, Twitch canlı yayınında yazdığın tek bir mesajla
-          GAIAI OS çoklu-ajan hattı tarafından sıfırdan tasarlanıp anında küresel yayına alındı.
+          Uyurken bile kanalın canlı kalsın. Sohbeti gerçek zamanlı okuyan, cümle bölmeden doğal nefes arasında
+          zeki ve esprili cevap veren, spam’i otomatik eleyen anahtar teslim Twitch yayıncı ajanı kurulumu ve yönetimi.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://os.gaiai.ai" target="_blank" rel="noopener">Kendi Ajan Ekibini Kur</a>
-          <button class="btn btn-ghost" id="btn-ping" type="button">Canlı Sinyal Gönder</button>
+          <a class="btn btn-primary" href="#paket">Hemen Kurulumu Başlat ($199/ay)</a>
+          <a class="btn btn-outline" href="#nasil">3 Adımda Nasıl Çalışır?</a>
+        </div>
+        <div class="trust">
+          <span><b>&#10003;</b> 24 saat içinde anahtar teslim</span>
+          <span><b>&#10003;</b> Tek tuşla Duraklat / Devam Et</span>
+          <span><b>&#10003;</b> Özel karakter ve mizah tonu</span>
         </div>
       </div>
 
-      <div class="live-card">
-        <div class="live-head">
-          <span>CANLI YAYIN TELEMETRİSİ</span>
-          <span id="clock">--:--:--</span>
+      <aside class="price-card" id="paket">
+        <div class="price-top">
+          <strong style="font-size:1.05rem;">PRO 7/24 Yayıncı Paketi</strong>
+          <span class="tag">ANAHTAR TESLİM</span>
         </div>
-        <div class="stat-grid">
-          <div class="stat"><span>İsteyen İzleyici</span><b>backtolifev2</b></div>
-          <div class="stat"><span>Yayına Çıkış</span><b>&lt; 60 sn</b></div>
-          <div class="stat"><span>Altyapı</span><b>Cloudflare Edge</b></div>
-          <div class="stat"><span>Sinyal Sayacı</span><b id="counter">1</b></div>
+        <div class="price"><strong>$199</strong><span>/ aylık</span></div>
+        <p class="price-sub">Kurulum + 7/24 çalışma + canlı sohbet köprüsü ve uzaktan kumanda dahil.</p>
+        <ul class="feat-list">
+          <li><span class="check">&#10003;</span> 48 kHz stüdyo kalitesinde kesintisiz canlı yayın sesi</li>
+          <li><span class="check">&#10003;</span> Doğal nefes arasında sohbet okuma ve anlık izleyici yanıtı</li>
+          <li><span class="check">&#10003;</span> Markana özel yayıncı kişiliği, espri ve moderasyon kuralları</li>
+          <li><span class="check">&#10003;</span> Otomatik link / bot spam engelleme kalkanı</li>
+          <li><span class="check">&#10003;</span> Tek komutla Duraklat, Devam Et ve canlı kişilik değiştirme</li>
+        </ul>
+        <button class="btn btn-primary" id="btn-order" style="width:100%;" type="button">Kurulum Talebi Oluştur</button>
+        <p id="order-msg" style="font-size:0.84rem;color:var(--ok);margin-top:10px;text-align:center;min-height:20px;"></p>
+      </aside>
+    </section>
+
+    <section id="nasil">
+      <h2 class="sec-title">Kurulumdan 7/24 Canlı Yayına 3 Adım</h2>
+      <p class="sec-sub">Teknik ayarlarla uğraşmadan kanalını birkaç saat içinde otonom canlı yayın stüdyosuna dönüştür.</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-num">ADIM 01</span>
+          <h3>Kanal &amp; Karakter Tanımı</h3>
+          <p>Yayıncının ses tonunu, hitap tarzını, uzmanlık konularını ve Twitch kurallarına uygun mizah sınırlarını birlikte belirleriz.</p>
         </div>
-        <div class="ticker" id="ticker">[LIVE] Twitch sohbeti yakalandı -> A2A orkestratöre iletildi -> Özel site derlendi -> Küresel yayında!</div>
+        <div class="card">
+          <span class="step-num">ADIM 02</span>
+          <h3>İzole Ses &amp; Sohbet Köprüsü</h3>
+          <p>Yayın anahtarın şifreli kasada saklanır; izole 48 kHz ses hattı ve canlı Twitch sohbet okuyucu sıfır gecikmeyle bağlanır.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">ADIM 03</span>
+          <h3>7/24 Canlı Yayın &amp; Tek Tuş Kontrol</h3>
+          <p>Ajanın aralıksız yayına başlar. İstediğin an tek mesajla mola verdirir, tonunu günceller veya canlı kampanya duyurusu yaptırırsın.</p>
+        </div>
       </div>
     </section>
 
-    <section class="cards">
-      <div class="card">
-        <h3>Sıfır Bekleme, Gerçek Yayın</h3>
-        <p>Yayıncı sohbeti bölmeden konuşmaya devam ederken, arka plandaki uzman ekip siteni sıfırdan hazırlayıp canlıya alır.</p>
+    <section class="calc" id="hesapla">
+      <div>
+        <h2 class="sec-title">7/24 Yayın Avantaj Hesaplayıcı</h2>
+        <p class="sec-sub" style="margin-bottom:8px;">Günde kaç saat canlı kalmak istediğini seç, saatlik maliyetini anında gör.</p>
+        <div class="slider-row">
+          <label for="hours"><span>Günlük Canlı Yayın Süresi</span><strong id="hours-val">24 saat / gün</strong></label>
+          <input id="hours" type="range" min="4" max="24" value="24" />
+        </div>
       </div>
-      <div class="card">
-        <h3>Sektöre Özel Özgün Tasarım</h3>
-        <p>Kahveciden yazılım stüdyosuna, klinikten e-ticarete kadar sohbete ne yazarsan ona özel özgün vitrin üretilir.</p>
+      <div class="calc-out">
+        <div class="metric"><span>Aylık Toplam Canlı Yayın</span><b id="monthly-hrs">720 saat</b></div>
+        <div class="metric"><span>Saatlik Ajan Maliyeti</span><b class="accent" id="hourly-cost">$0.28 / saat</b></div>
+        <div class="metric"><span>Aylık Sabit Paket</span><b>$199 / ay</b></div>
       </div>
-      <div class="card">
-        <h3>7/24 Otonom İşletme Gücü</h3>
-        <p>Sadece web sitesi değil; WhatsApp, Instagram, reklam, telefon ve finans takibini tek çatıdan yöneten GAIAI OS.</p>
+    </section>
+
+    <section id="sss">
+      <h2 class="sec-title">Sık Sorulan Sorular</h2>
+      <div class="faq">
+        <details open>
+          <summary>İzleyici mesaj yazınca konuşma ortadan kesilir mi?</summary>
+          <p>Hayır. Gerçek ses enerjisi takibi sayesinde ajan mevcut cümlesini doğal biçimde bitirir, ilk kısa nefes arasında izleyiciye adıyla yanıt verip konuya döner.</p>
+        </details>
+        <details>
+          <summary>Yayını kapatmadan mola verebilir miyim?</summary>
+          <p>Evet. Tek komutla ses motoru duraklatılır; Twitch yayını kopmadan açık kalır, devam dediğinde saniyeler içinde kaldığı yerden konuşur.</p>
+        </details>
+        <details>
+          <summary>Kendi ürünümü veya web sitemi yayında tanıtabilir mi?</summary>
+          <p>Evet. Ajan sohbetten gelen soruları kendi ürün ve fiyat bilgine göre yanıtlar, canlı linkleri doğrudan sohbete paylaşabilir.</p>
+        </details>
       </div>
     </section>
 
     <footer>
-      GAIAI OS 7/24 Canlı Yayın Ekibi tarafından <strong>backtolifev2</strong> için üretildi &middot;
+      <strong>backtolifev2</strong> için GAIAI OS 7/24 Canlı Yayın Ekibi tarafından saniyeler içinde üretildi &middot;
       <a href="https://os.gaiai.ai" target="_blank" rel="noopener">os.gaiai.ai</a>
     </footer>
   </div>
 
   <script>
-    const clockEl = document.getElementById("clock");
-    const counterEl = document.getElementById("counter");
-    const tickerEl = document.getElementById("ticker");
-    const lines = [
-      "[LIVE] backtolifev2 sinyali alındı — GAIAI Edge aktif!",
-      "[LIVE] Yeni bir sektör fikrin varsa Twitch sohbetine yazman yeterli.",
-      "[LIVE] Sıfır şablon, sıfır bekleme, %100 canlı yayın üretimi."
-    ];
-    let n = 1;
-    function tick() {
-      const d = new Date();
-      clockEl.textContent = d.toLocaleTimeString("tr-TR", { hour12: false });
+    const hours = document.getElementById("hours");
+    const hoursVal = document.getElementById("hours-val");
+    const monthlyHrs = document.getElementById("monthly-hrs");
+    const hourlyCost = document.getElementById("hourly-cost");
+    function updateCalc() {
+      const h = Number(hours.value);
+      const total = h * 30;
+      hoursVal.textContent = h + " saat / gün";
+      monthlyHrs.textContent = total + " saat";
+      hourlyCost.textContent = "$" + (199 / total).toFixed(2) + " / saat";
     }
-    tick();
-    setInterval(tick, 1000);
-    document.getElementById("btn-ping").addEventListener("click", () => {
-      n += 1;
-      counterEl.textContent = String(n);
-      tickerEl.textContent = lines[n % lines.length] + " (#" + n + ")";
+    hours.addEventListener("input", updateCalc);
+    updateCalc();
+
+    document.getElementById("btn-order").addEventListener("click", () => {
+      document.getElementById("order-msg").textContent = "Harika! Twitch sohbetinden veya os.gaiai.ai üzerinden kurulumu hemen başlatabilirsin.";
     });
   </script>
 </body>
